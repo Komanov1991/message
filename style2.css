@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --bg: #ffcfcf;
+  --bsd: -7px -7px 7px #ffcfcf, 7px 7px 7px rgba(90, 90, 90, 0.3);
+  --bsd-inset:
+    inset 10px 10px 20px rgba(49, 49, 49, 0.3), inset -10px -10px 20px #ffcfcf;
+}
+html,
+body {
+  background: var(--bg);
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: ripple 1.8s ease-out forwards;
+  z-index: 9999;
+}
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    -webkit-filter: blur(10);
+  }
+
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+    -webkit-filter: blur(0);
+  }
+}
+#intro {
+  position: fixed;
+  inset: 0;
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  background: rgba(255, 255, 255, 0.05);
+
+  pointer-events: none;
+  z-index: 99999;
+
+  animation: introBlur 1.5s ease forwards;
+}
+
+@keyframes introBlur {
+  from {
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    opacity: 1;
+  }
+
+  to {
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    opacity: 0;
+  }
+}
+
+.carousel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card {
+  position: absolute;
+  width: 220px;
+  height: 340px;
+  padding: 8px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0px -0px 0px #ffffff,
+    7px 7px 7px rgba(90, 90, 90, 0.3);
+
+  transition: 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 14px;
+}
+.card_image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 24px;
+}
+.card_image_img {
+  width: 150px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--bsd);
+}
+.card_content {
+  position: fixed;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.card_content_img {
+  width: 200px;
+  height: auto;
+}
